@@ -1,0 +1,21 @@
+{
+  "name": "assis",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "docs_server",
+      "description": "Docs MCP server: search_docs and read_doc over the Markdown corpus",
+      "build": "CodeZip",
+      "entrypoint": "app.py",
+      "codeLocation": "app/server",
+      "runtimeVersion": "PYTHON_3_14",
+      "protocol": "MCP",
+      "envVars": [
+        { "name": "HOST", "value": "0.0.0.0" },
+        { "name": "PORT", "value": "8000" }
+      ]
+    }
+  ],
+  "memories": []
+}

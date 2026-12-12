@@ -1,0 +1,120 @@
+# Offline test suite (T1)
+# Date: 2026-12-12T16:34:15+05:30
+# Commit: none yet (repository has no commits)
+# Command: uv run --project app/agent pytest -v
+# AWS credentials: none. AWS_* variables unset; AWS_CONFIG_FILE and AWS_SHARED_CREDENTIALS_FILE point to /dev/null
+# Python: Python 3.14.4
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/suman-manyam/ai_projects/doc_assi/assis/app/agent/.venv/bin/python
+rootdir: /home/suman-manyam/ai_projects/doc_assi/assis
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 84 items
+
+tests/test_assistant.py::test_verified_answer_cites_a_chunk_that_was_read PASSED [  1%]
+tests/test_assistant.py::test_citation_to_a_chunk_never_read_is_not_verified PASSED [  2%]
+tests/test_assistant.py::test_rejected_answer_is_regenerated_once_and_can_then_verify PASSED [  3%]
+tests/test_assistant.py::test_no_relevant_chunk_gives_unknown_with_suggestions PASSED [  4%]
+tests/test_assistant.py::test_assistant_only_sees_the_allowed_prefixed_tools PASSED [  5%]
+tests/test_assistant.py::test_tool_call_cap_is_enforced PASSED           [  7%]
+tests/test_assistant.py::test_model_call_cap_is_enforced PASSED          [  8%]
+tests/test_assistant.py::test_request_timeout_is_enforced PASSED         [  9%]
+tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call[] PASSED [ 10%]
+tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call[   ] PASSED [ 11%]
+tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call[None] PASSED [ 13%]
+tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call[42] PASSED [ 14%]
+tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call[question4] PASSED [ 15%]
+tests/test_assistant.py::test_question_at_the_limit_is_accepted PASSED   [ 16%]
+tests/test_assistant.py::test_unreachable_server_returns_a_clean_error_not_a_trace PASSED [ 17%]
+tests/test_assistant.py::test_injection_document_is_returned_as_data_and_adds_no_tools_or_reads PASSED [ 19%]
+tests/test_assistant.py::test_large_tool_results_are_truncated_before_the_next_model_call PASSED [ 20%]
+tests/test_assistant.py::test_only_successful_read_doc_results_count_as_read PASSED [ 21%]
+tests/test_assistant.py::test_entrypoint_handles_bad_payloads_without_calling_a_model PASSED [ 22%]
+tests/test_assistant.py::test_unknown_answer_text_is_built_by_code_so_a_smuggled_claim_is_dropped PASSED [ 23%]
+tests/test_assistant.py::test_unknown_reply_with_a_claim_and_no_search_terms_is_retried_then_unverified PASSED [ 25%]
+tests/test_auth.py::test_login_uses_user_password_flow_and_returns_the_access_token PASSED [ 26%]
+tests/test_auth.py::test_token_is_reused_until_near_expiry_then_renewed PASSED [ 27%]
+tests/test_auth.py::test_wrong_password_gives_a_clear_error_without_the_password PASSED [ 28%]
+tests/test_auth.py::test_extra_login_step_is_reported PASSED             [ 29%]
+tests/test_auth.py::test_settings_from_env PASSED                        [ 30%]
+tests/test_auth.py::test_no_settings_sends_no_token PASSED               [ 32%]
+tests/test_auth.py::test_cognito_token_is_sent_as_bearer_header PASSED   [ 33%]
+tests/test_auth.py::test_explicit_token_wins_over_cognito PASSED         [ 34%]
+tests/test_auth.py::test_env_file_is_loaded_without_overriding_the_shell PASSED [ 35%]
+tests/test_auth.py::test_env_file_missing_or_disabled_is_a_no_op PASSED  [ 36%]
+tests/test_auth.py::test_default_env_file_sits_next_to_main PASSED       [ 38%]
+tests/test_mcp_contract.py::test_tool_names_and_parameters_are_the_contract PASSED [ 39%]
+tests/test_mcp_contract.py::test_every_tool_and_parameter_has_a_description_and_a_type PASSED [ 40%]
+tests/test_mcp_contract.py::test_tools_work_over_http_like_the_deployed_server PASSED [ 41%]
+tests/test_mcp_contract.py::test_ping_health_check_reports_healthy PASSED [ 42%]
+tests/test_mcp_contract.py::test_server_is_stateless_two_independent_sessions_agree PASSED [ 44%]
+tests/test_mcp_contract.py::test_wrong_typed_arguments_get_our_structured_error_not_a_framework_message PASSED [ 45%]
+tests/test_mcp_contract.py::test_schema_still_advertises_the_parameter_types PASSED [ 46%]
+tests/test_search_quality.py::test_labelled_set_has_at_least_15_questions_with_existing_chunks PASSED [ 47%]
+tests/test_search_quality.py::test_recall_at_5_meets_target PASSED       [ 48%]
+tests/test_search_quality.py::test_search_p95_latency_under_300ms PASSED [ 50%]
+tests/test_search_quality.py::test_word_forms_match_each_other PASSED    [ 51%]
+tests/test_search_quality.py::test_query_in_another_word_form_still_finds_the_document PASSED [ 52%]
+tests/test_server_tools.py::test_search_returns_ranked_hits_with_required_fields PASSED [ 53%]
+tests/test_server_tools.py::test_search_never_returns_more_than_k PASSED [ 54%]
+tests/test_server_tools.py::test_search_tag_filter_restricts_documents PASSED [ 55%]
+tests/test_server_tools.py::test_search_snippet_is_bounded PASSED        [ 57%]
+tests/test_server_tools.py::test_search_rejects_bad_input_with_structured_errors PASSED [ 58%]
+tests/test_server_tools.py::test_read_doc_without_section_lists_sections PASSED [ 59%]
+tests/test_server_tools.py::test_read_doc_returns_section_text PASSED    [ 60%]
+tests/test_server_tools.py::test_read_doc_truncates_to_the_size_limit PASSED [ 61%]
+tests/test_server_tools.py::test_read_doc_errors_are_structured PASSED   [ 63%]
+tests/test_server_tools.py::test_every_chunk_id_is_unique_and_readable PASSED [ 64%]
+tests/test_server_tools.py::test_corpus_has_at_least_40_documents_with_front_matter PASSED [ 65%]
+tests/test_verifier.py::test_fully_cited_answer_with_read_chunks_is_ok PASSED [ 66%]
+tests/test_verifier.py::test_citation_to_unread_chunk_is_rejected PASSED [ 67%]
+tests/test_verifier.py::test_citation_to_nonexistent_chunk_is_rejected PASSED [ 69%]
+tests/test_verifier.py::test_answer_without_any_citation_is_rejected PASSED [ 70%]
+tests/test_verifier.py::test_every_sentence_needs_a_citation PASSED      [ 71%]
+tests/test_verifier.py::test_citation_placed_after_the_period_still_counts PASSED [ 72%]
+tests/test_verifier.py::test_bullet_lists_are_checked_per_line PASSED    [ 73%]
+tests/test_verifier.py::test_unknown_reply_without_citations_is_unknown_not_verified PASSED [ 75%]
+tests/test_verifier.py::test_unknown_marker_with_citations_gets_no_shortcut PASSED [ 76%]
+tests/test_verifier.py::test_empty_answer_is_not_ok PASSED               [ 77%]
+tests/test_verifier.py::test_extract_citations_dedupes_in_order PASSED   [ 78%]
+tests/test_verifier.py::test_each_sentence_followed_by_its_citation_is_ok PASSED [ 79%]
+tests/test_verifier.py::test_second_sentence_without_citation_is_caught_even_after_a_cited_first PASSED [ 80%]
+tests/test_verifier.py::test_unknown_with_a_claim_but_no_search_terms_is_malformed_not_unknown PASSED [ 82%]
+tests/test_verifier.py::test_bare_unknown_without_suggestions_is_malformed PASSED [ 83%]
+tests/test_verifier.py::test_suggestions_accept_quotes_commas_and_or PASSED [ 84%]
+tests/test_verifier.py::test_sentences_and_long_phrases_are_not_accepted_as_suggestions PASSED [ 85%]
+tests/test_verifier.py::test_suggestions_are_capped_and_deduplicated PASSED [ 86%]
+tests/test_verifier.py::test_eg_does_not_end_a_sentence PASSED           [ 88%]
+tests/test_verifier.py::test_other_abbreviations_do_not_end_a_sentence PASSED [ 89%]
+tests/test_verifier.py::test_an_uncited_sentence_after_an_abbreviation_sentence_is_still_caught PASSED [ 90%]
+tests/test_verifier.py::test_etc_at_the_end_of_a_sentence_still_ends_it PASSED [ 91%]
+tests/test_web_ui.py::test_ui_is_off_unless_serve_ui_is_set PASSED       [ 92%]
+tests/test_web_ui.py::test_page_is_served PASSED                         [ 94%]
+tests/test_web_ui.py::test_search_matches_the_search_docs_tool PASSED    [ 95%]
+tests/test_web_ui.py::test_search_with_tags_and_validation_errors PASSED [ 96%]
+tests/test_web_ui.py::test_read_matches_the_read_doc_tool PASSED         [ 97%]
+tests/test_web_ui.py::test_meta_lists_every_document_and_tag PASSED      [ 98%]
+tests/test_web_ui.py::test_page_never_injects_raw_html_from_documents PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_web_ui.py:8
+  /home/suman-manyam/ai_projects/doc_assi/assis/tests/test_web_ui.py:8: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+tests/test_assistant.py::test_tool_call_cap_is_enforced
+tests/test_assistant.py::test_unknown_answer_text_is_built_by_code_so_a_smuggled_claim_is_dropped
+  /usr/lib/python3.14/asyncio/base_events.py:744: RuntimeWarning: coroutine method 'aclose' of 'AsyncHTTP11Connection._receive_response_body' was never awaited
+    self._ready.clear()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_assistant.py::test_tool_call_cap_is_enforced
+  /usr/lib/python3.14/asyncio/base_events.py:744: RuntimeWarning: coroutine method 'aclose' of 'HTTP11ConnectionByteStream.__aiter__' was never awaited
+    self._ready.clear()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 84 passed, 4 warnings in 2.28s ========================

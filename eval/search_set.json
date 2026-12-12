@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How do I rotate the API key?",
+    "expected": [
+      "api-key-rotation#rotate-a-key"
+    ]
+  },
+  {
+    "question": "How often should API keys be rotated?",
+    "expected": [
+      "api-key-rotation#overview",
+      "api-key-rotation#rotation-schedule"
+    ]
+  },
+  {
+    "question": "What happens when I exceed the rate limit?",
+    "expected": [
+      "rate-limits#handling-429"
+    ]
+  },
+  {
+    "question": "How many requests per minute does the Growth plan allow?",
+    "expected": [
+      "rate-limits#default-limits"
+    ]
+  },
+  {
+    "question": "How many times are failed webhooks retried?",
+    "expected": [
+      "webhook-retries#retry-schedule"
+    ]
+  },
+  {
+    "question": "How do I verify the webhook signature header?",
+    "expected": [
+      "webhook-signatures#signature-header",
+      "webhook-signatures#verification-steps"
+    ]
+  },
+  {
+    "question": "How do I install the Python SDK?",
+    "expected": [
+      "sdk-python-install#install"
+    ]
+  },
+  {
+    "question": "What does the Scale plan cost per month?",
+    "expected": [
+      "billing-plans#plans-and-prices"
+    ]
+  },
+  {
+    "question": "When is the sandbox data wiped?",
+    "expected": [
+      "sandbox-environment#test-data"
+    ]
+  },
+  {
+    "question": "How long are audit logs kept?",
+    "expected": [
+      "audit-logs#retention",
+      "data-retention#retention-periods"
+    ]
+  },
+  {
+    "question": "What are the severity levels for incidents?",
+    "expected": [
+      "incident-response#severity-levels"
+    ]
+  },
+  {
+    "question": "Which days are production deploys allowed?",
+    "expected": [
+      "deploy-process#deploy-windows"
+    ]
+  },
+  {
+    "question": "How do I set up SAML single sign-on?",
+    "expected": [
+      "sso-setup#configuring-saml",
+      "sso-setup#overview"
+    ]
+  },
+  {
+    "question": "What is the recovery point objective for backups?",
+    "expected": [
+      "backups-restore#backup-schedule"
+    ]
+  },
+  {
+    "question": "How do I report a security vulnerability?",
+    "expected": [
+      "security-disclosure#how-to-report"
+    ]
+  },
+  {
+    "question": "Why do my webhooks keep retrying?",
+    "expected": [
+      "webhook-retries#retry-schedule",
+      "webhook-retries#overview"
+    ]
+  },
+  {
+    "question": "Which requests are counted as billed events?",
+    "expected": [
+      "usage-metering#what-counts",
+      "usage-metering#overview"
+    ]
+  },
+  {
+    "question": "What happens to revoked keys?",
+    "expected": [
+      "api-key-rotation#rotate-a-key"
+    ]
+  },
+  {
+    "question": "Do rotations cause downtime?",
+    "expected": [
+      "api-key-rotation#overview"
+    ]
+  }
+]

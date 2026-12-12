@@ -1,0 +1,10 @@
+[project]
+name = "docs-mcp-server"
+version = "0.1.0"
+description = "MCP server exposing search_docs and read_doc over the Markdown corpus (AgentCore Runtime, MCP protocol)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp >= 1.30, < 2",
+    "pyyaml ~= 6.0",
+    "aws-opentelemetry-distro ~= 0.21.0",
+]

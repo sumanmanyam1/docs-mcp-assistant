@@ -1,0 +1,16 @@
+# Caps proof (S3): one line per cap, the code that enforces it, and the offline test that proves it.
+# Requirement R6 (R6.1 bounded/truncated tool results, R6.2 caps). All tests pass in evidence/pytest-output.txt.
+#
+# cap | limit | enforced in | proved by
+
+model calls per request      | 6          | app/agent/assistant/limits.py MAX_MODEL_CALLS; budget.py _before_model (event.cancel)       | tests/test_assistant.py::test_model_call_cap_is_enforced
+tool calls per request       | 8          | app/agent/assistant/limits.py MAX_TOOL_CALLS; budget.py _before_tool (event.cancel_tool)    | tests/test_assistant.py::test_tool_call_cap_is_enforced
+request time                 | 90 s       | app/agent/assistant/limits.py REQUEST_TIMEOUT_S; agent.py asyncio.timeout + budget deadline | tests/test_assistant.py::test_request_timeout_is_enforced
+question length              | 1,500 chars| app/agent/assistant/limits.py MAX_QUESTION_CHARS; agent.py answer_question (before any model call) | tests/test_assistant.py::test_invalid_questions_are_rejected_before_any_model_call, ::test_question_at_the_limit_is_accepted
+search results               | 10 (k)     | app/server/limits.py MAX_K; app.py search_docs (invalid_k outside 1..10)                    | tests/test_server_tools.py::test_search_never_returns_more_than_k, ::test_search_rejects_bad_input_with_structured_errors
+characters per read          | 4,000      | app/server/limits.py MAX_READ_CHARS; app.py read_doc (text cut, truncated=true)             | tests/test_server_tools.py::test_read_doc_truncates_to_the_size_limit
+tool result fed to the model | 6,000 chars| app/agent/assistant/limits.py MAX_TOOL_RESULT_CHARS; budget.py _after_tool ("[truncated]")  | tests/test_assistant.py::test_large_tool_results_are_truncated_before_the_next_model_call
+search query length          | 500 chars  | app/server/limits.py MAX_QUERY_CHARS; app.py search_docs (query_too_long)                   | tests/test_server_tools.py::test_search_rejects_bad_input_with_structured_errors
+snippet length               | 200 chars  | app/server/limits.py SNIPPET_CHARS; limits.py snippet()                                     | tests/test_server_tools.py::test_search_snippet_is_bounded
+tag filter size              | 10 tags    | app/server/limits.py MAX_TAGS; app.py search_docs (invalid_tags)                            | tests/test_server_tools.py::test_search_rejects_bad_input_with_structured_errors
+id length                    | 100 chars  | app/server/limits.py MAX_ID_CHARS; app.py read_doc (id_too_long)                            | tests/test_server_tools.py::test_read_doc_errors_are_structured
