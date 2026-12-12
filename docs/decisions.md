@@ -68,7 +68,7 @@ Status: local build only. Entries marked **PENDING** need an AWS-side choice or 
 
 ## D12. Study and reviewer documentation
 - Date: 2026-12-12
-- Decision and reason: added `docs/code-walkthrough.md` (every file and function with line numbers), `docs/project-notes.md` (concepts, requirements map, limits, practice questions), `docs/architecture-local.svg` and `docs/architecture-aws.svg` (official AWS Architecture Icons, release 07312026), `docs/deploy.md` (D1), and a top-level `README.md`. They support viva items V1 to V3 and let a grader run the project from a clean checkout. The earlier combined `docs/architecture.svg` was removed, because the two diagrams replace it.
+- Decision and reason: added `docs/project-notes.md` (concepts, requirements map, limits, practice questions), `docs/architecture-local.svg` and `docs/architecture-aws.svg` (official AWS Architecture Icons, release 07312026), `docs/deploy.md` (D1), and a top-level `README.md`. They support viva items V1 to V3 and let a grader run the project from a clean checkout. The earlier combined `docs/architecture.svg` was removed, because the two diagrams replace it. A line-by-line code walkthrough is kept by the owner as a local study file and is not part of the repository.
 - Consequences: the documents must be updated when the code changes. Line numbers in the walkthrough match the code as of 2026-12-12.
 
 ## D13. Settings loading and resource tags

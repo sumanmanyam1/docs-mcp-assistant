@@ -28,3 +28,6 @@ agentcore/cdk/cdk.out/
 
 # Compass progress files (local only; contain the owner e-mail)
 .compass/
+
+# Personal study notes, kept locally
+docs/code-walkthrough.md

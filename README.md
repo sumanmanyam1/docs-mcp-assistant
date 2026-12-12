@@ -81,7 +81,6 @@ settings empty. `.env.local` is git-ignored. Never commit real values.
 
 ## Documentation
 
-- [Code walkthrough](docs/code-walkthrough.md): every file and function explained
 - [Project notes](docs/project-notes.md): concepts, requirements map, limits, practice questions
 - [Deploy guide](docs/deploy.md): clean checkout to AgentCore, smoke test and teardown (not yet run)
 - [Decision log](docs/decisions.md) and [ADRs](docs/decisions/adr/)

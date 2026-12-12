@@ -2,7 +2,7 @@
 
 Study notes for understanding and explaining this project. They cover the concepts, how the
 project uses them, why each decision was made, what is honestly missing, and practice
-questions. For the line-by-line code, see `docs/code-walkthrough.md`.
+questions.
 
 ---
 
