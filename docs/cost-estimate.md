@@ -1,10 +1,11 @@
 # Cost estimate: P05 Documentation service over MCP
 
-Date: 2026-12-08   Region: ap-south-1 (from the AWS CLI profile; **PENDING** until D2 confirms the model is available there)
-Models: **PENDING** (D2). Planning assumption: a Claude Sonnet-class model at USD 3 per 1M input tokens and USD 15 per 1M output tokens.
+Date: 2026-12-08, updated 2026-12-12   Region: **us-east-1** (D2)
+Model: **Claude Sonnet 4** on Amazon Bedrock (D2). Price assumption: USD 3 per 1M input tokens and USD 15 per 1M output tokens (still to confirm, see below).
 Price sources:
-- AgentCore Runtime: https://aws.amazon.com/bedrock/agentcore/pricing/ (read 2026-12-08). USD 0.1276 per vCPU-hour and USD 0.0169 per GB-hour, billed per second, no CPU charge while the agent waits on I/O. AgentCore Identity is free with Runtime.
-- Model price: **not from AWS.** Third-party price roundups (December 2026) list Sonnet-class models between USD 2.20 and USD 3.00 per 1M input tokens and USD 11 to USD 15 per 1M output tokens. The upper end is used here so the estimate errs high. Replace with the AWS Bedrock pricing page value once the model is chosen.
+- AgentCore Runtime: https://aws.amazon.com/bedrock/agentcore/pricing/ (read 2026-12-08, re-read 2026-12-12). Consumption prices: arm USD 0.1276 per vCPU-hour and USD 0.0169 per GB-hour; x86 USD 0.1505 per vCPU-hour and USD 0.0199 per GB-hour. The page shows one table, with no separate us-east-1 prices. The arm values are used below. With x86 the Runtime line becomes USD 0.33 instead of 0.28, which changes the totals by less than USD 0.10. Billed per second, no CPU charge while the agent waits on I/O. AgentCore Identity is free with Runtime.
+- Model price: **not yet confirmed from AWS.** https://aws.amazon.com/bedrock/pricing/ loads model prices in the browser, so they could not be read with a script on 2026-12-12. Third-party price roundups (December 2026) list Sonnet-class models between USD 2.20 and USD 3.00 per 1M input tokens and USD 11 to USD 15 per 1M output tokens. The upper end is used here so the estimate errs high. Before the first real-model run, open the page, select US East (N. Virginia), and replace these values with the Claude Sonnet 4 prices.
+- Amazon Cognito: https://aws.amazon.com/cognito/pricing/ (read 2026-12-11). The Lite and Essentials tiers have a free tier of 10,000 monthly active users that does not expire. One user, so USD 0. User-password login is used; machine-to-machine token requests, which are billed, are not used.
 - CloudWatch: **not looked up.** The USD 0.50 per GB figure below is an assumption.
 
 ## 1. Scenarios and token budget
@@ -29,6 +30,7 @@ Scenario 1: 4,500 x 3e-6 + 270 x 15e-6 = 0.0135 + 0.00405 = 0.01755. Scenario 2:
 | AgentCore Memory / Code Interpreter / Gateway | not used by this design (`agentcore.json` has `"memories": []`; the unused scaffold `app/agent/memory/` was deleted 2026-12-12) | 0 | USD 0 |
 | CloudWatch (logs, traces) | assumed 0.2 GB at USD 0.50 per GB | 0.2 GB | USD 0.10 |
 | Other (S3 for the code zip; no ECR with CodeZip) | 100 MB artifact, AWS pricing example gives USD 0.0023 per month | 1 month | USD 0.01 |
+| Amazon Cognito user pool (Lite tier) | monthly active users | 1 user (free tier covers 10,000) | USD 0 |
 
 ## 3. Worst case
 

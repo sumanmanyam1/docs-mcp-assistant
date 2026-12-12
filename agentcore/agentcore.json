@@ -2,6 +2,9 @@
   "name": "assis",
   "version": 2,
   "managedBy": "CDK",
+  "tags": {
+    "course-project": "P05"
+  },
   "runtimes": [
     {
       "name": "docs_server",
@@ -12,8 +15,14 @@
       "runtimeVersion": "PYTHON_3_14",
       "protocol": "MCP",
       "envVars": [
-        { "name": "HOST", "value": "0.0.0.0" },
-        { "name": "PORT", "value": "8000" }
+        {
+          "name": "HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "PORT",
+          "value": "8000"
+        }
       ]
     }
   ],

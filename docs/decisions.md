@@ -56,3 +56,22 @@ Status: local build only. Entries marked **PENDING** need an AWS-side choice or 
 
 ## D10. AgentCore MCP contract (R3.1)
 - **RESOLVED 2026-12-11.** Source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html (read 2026-12-11). AgentCore expects the MCP server at `0.0.0.0:8000/mcp`; stateless Streamable HTTP is supported (`stateless_http=True`); mcp v1 is usable if pinned `>=1.30,<2`. Set `protocolConfiguration.serverProtocol=MCP` on the runtime. Deploy must set `HOST=0.0.0.0` (code default is 127.0.0.1). A `/ping` health check returning `{"status":"Healthy"}` is recommended; implemented 2026-12-12. `agentcore/agentcore.json` (2026-12-12) declares one runtime, `docs_server` (CodeZip, `app/server`, `app.py`, protocol MCP, env HOST=0.0.0.0, PORT=8000; dependencies in `app/server/pyproject.toml`). The scaffold's assistant runtime was removed: on the Core track the assistant runs locally. The runtime authorizer is still the default AWS_IAM; switch to CUSTOM_JWT (Cognito discoveryUrl + allowedClients) once Cognito exists, before the deploy that is graded for R4. Original note: Cite the AgentCore Runtime MCP page that confirms the port and path. The server currently serves `/mcp` and, in a container, would bind `0.0.0.0:8000` (`HOST` and `PORT` environment variables). Not yet checked against the documentation.
+
+## D11. Local demo web page (an addition outside the requirements)
+- Date: 2026-12-12
+- Context / question: the owner wanted a page to show the search and citation part of the project during a demo. Requirements section 7 lists "a web UI" as out of scope, and design.md has no UI component.
+- Options considered: no page (demo with curl only); a page served by the MCP server; a separate web server.
+- Decision and reason: one static page, `app/web/index.html` (React from the unpkg CDN, no build step), served by the MCP server at `/ui` with three read-only JSON routes (`/ui/api/meta`, `/ui/api/search`, `/ui/api/read`). The routes call the same `search_docs` and `read_doc` functions, so the page shows exactly what the assistant sees. No AI, and no question answering: a chat tab was built and then removed, because without a model it would only show made-up answers.
+- Safety: the routes are registered only when `SERVE_UI=1`, so the deployed runtime exposes only `/mcp` and `/ping`. Document text is rendered as text, never as HTML, because the corpus contains an injection document.
+- Consequences / what could go wrong: it earns no marks and is extra code to explain. It needs internet for the CDN. The page was compiled and its routes tested, but it has only been checked by hand in a browser by the owner.
+- Evidence: `tests/test_web_ui.py` (off by default, same results as the tools, no raw HTML).
+
+## D12. Study and reviewer documentation
+- Date: 2026-12-12
+- Decision and reason: added `docs/code-walkthrough.md` (every file and function with line numbers), `docs/project-notes.md` (concepts, requirements map, limits, practice questions), `docs/architecture-local.svg` and `docs/architecture-aws.svg` (official AWS Architecture Icons, release 07312026), `docs/deploy.md` (D1), and a top-level `README.md`. They support viva items V1 to V3 and let a grader run the project from a clean checkout. The earlier combined `docs/architecture.svg` was removed, because the two diagrams replace it.
+- Consequences: the documents must be updated when the code changes. Line numbers in the walkthrough match the code as of 2026-12-12.
+
+## D13. Settings loading and resource tags
+- Date: 2026-12-12
+- Settings: `app/agent/main.py` loads `app/agent/.env.local` with `python-dotenv` (`override=False`, so shell variables win). `ASSISTANT_ENV_FILE` changes the path, and an empty value turns loading off. The tests set it to empty so they can never use real credentials. Reason: the assistant was removed from `agentcore.json` (D10), so `agentcore dev` no longer loads a settings file for it.
+- Tags: `agentcore/agentcore.json` has the project tag `course-project=P05`, and the Cognito pool is created with the same tag (`docs/deploy.md` step 5). Reason: the teardown proof (D5 in the scoring sheet) is a tag search that must come back empty. Not yet confirmed that the CLI applies the project tag to every resource it creates. Check with the tag search after the first deploy.

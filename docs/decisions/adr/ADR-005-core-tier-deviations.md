@@ -5,4 +5,4 @@
 - Server uses `FastMCP` from `mcp` 1.30; design mentions `MCPServer` (mcp 2.x).
 - Wrong-typed arguments pass through `SkipValidation` to our own validation. Missing required arguments are rejected by the framework.
 - Parameter descriptions use `Annotated[..., Field(description=...)]` because FastMCP ignores docstring `Args:`.
-- Removed the scaffold's unused `agentMemory` resource from `agentcore/agentcore.json` (2026-12-10). The design is stateless per request (R3.2, ADR-004) and nothing calls `app/agent/memory/session.py`. Re-adding memory would be a new decision that conflicts with ADR-004.
+- Removed the scaffold's unused `agentMemory` resource from `agentcore/agentcore.json` (2026-12-10), and deleted the unused scaffold folder `app/agent/memory/` and `app/agent/parse.py` (2026-12-12). The design is stateless per request (R3.2, ADR-004). Re-adding memory would be a new decision that conflicts with ADR-004.
